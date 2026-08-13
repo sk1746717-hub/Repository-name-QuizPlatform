@@ -3,6 +3,9 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const studentRoutes = require("./routes/studentRoutes");
 
 const app = express();
 
@@ -29,6 +32,13 @@ app.get("/api/health", (req, res) => {
     message: "Quiz Platform API is running",
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// Authorization test routes
+app.use("/api/admin", adminRoutes);
+app.use("/api/student", studentRoutes);
 
 // Start server
 app.listen(PORT, () => {
