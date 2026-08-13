@@ -6,6 +6,8 @@ const pool = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -39,6 +41,10 @@ app.use("/api/auth", authRoutes);
 // Authorization test routes
 app.use("/api/admin", adminRoutes);
 app.use("/api/student", studentRoutes);
+
+// Admin dashboard and user management routes
+app.use("/api/admin/dashboard", dashboardRoutes);
+app.use("/api/users", userRoutes);
 
 // Start server
 app.listen(PORT, () => {

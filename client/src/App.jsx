@@ -8,6 +8,10 @@ import {
   checkAdminAccess,
   checkStudentAccess,
 } from "./services/authService";
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminDashboard from "./components/admin/AdminDashboard";
+import AdminUsers from "./components/admin/AdminUsers";
+import "./styles/admin.css";
 
 function App() {
   const [message, setMessage] = useState("Connecting to backend...");
@@ -25,6 +29,7 @@ function App() {
   const [authMessage, setAuthMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [accessMessage, setAccessMessage] = useState("");
+  const [activeAdminTab, setActiveAdminTab] = useState("dashboard");
 
   useEffect(() => {
     axios
@@ -213,12 +218,39 @@ function App() {
             <button onClick={handleStudentAccessCheck} style={{ marginLeft: "10px" }}>
               Test Student Access
             </button>
-            <button onClick={handleLogout}>Logout</button>
+            <button onClick={handleLogout} style={{ marginLeft: "10px" }}>Logout</button>
           </div>
         ) : (
           <p>Not authenticated</p>
         )}
       </section>
+
+      {user && user.role === "ADMIN" ? (
+        <section style={{ marginTop: "20px" }}>
+          <AdminLayout
+            user={user}
+            activeTab={activeAdminTab}
+            onTabChange={setActiveAdminTab}
+            onLogout={handleLogout}
+          >
+            {activeAdminTab === "dashboard" ? (
+              <AdminDashboard token={token} />
+            ) : null}
+
+            {activeAdminTab === "users" ? (
+              <AdminUsers token={token} currentUserId={user.id} />
+            ) : null}
+          </AdminLayout>
+        </section>
+      ) : null}
+
+      {user && user.role === "STUDENT" ? (
+        <section style={{ marginTop: "20px" }}>
+          <p>
+            You are logged in as STUDENT. Admin dashboard APIs are protected and available only to ADMIN users.
+          </p>
+        </section>
+      ) : null}
 
       {authMessage ? <p>{authMessage}</p> : null}
       {errorMessage ? <p>{errorMessage}</p> : null}
